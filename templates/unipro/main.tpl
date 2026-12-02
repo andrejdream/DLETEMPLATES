@@ -25,8 +25,16 @@
 			<button type="submit">Найти</button>
 		</form>
 		<div class="header__links">
-			[not-group=5]<a href="{profile-link}">{login}</a>[/not-group]
-			[group=5]<a href="{login-link}">Войти</a>[/group]
+			[not-group=5]<a href="/index.php?do=cabinet">Личный кабинет</a>[/not-group]
+			[group=5]<details class="login-pop"><summary>Войти</summary>
+				<form class="login-pop__form" method="post" action="/">
+					<input name="login_name" placeholder="Логин" autocomplete="username" required>
+					<input name="login_password" type="password" placeholder="Пароль" autocomplete="current-password" required>
+					<input type="hidden" name="login" value="submit">
+					<button class="btn btn--small" type="submit">Войти</button>
+					<span class="login-pop__links"><a href="/index.php?do=register">Регистрация</a><a href="/index.php?do=lostpassword">Забыли пароль?</a></span>
+				</form>
+			</details>[/group]
 			<button class="cart-btn" id="cartOpen" type="button">Корзина <span id="cartCount">0</span></button>
 		</div>
 	</div>
@@ -51,7 +59,7 @@
 			<li>Возврат 14 дней</li>
 		</ul>
 	</section>
-	<section class="block" id="sale"><div class="block__head"><h2 class="section-title">Акции</h2><a class="block__all" href="/akcii/">Смотреть все</a><div class="arrows"><button type="button" class="arrow" data-dir="-1" aria-label="Назад">‹</button><button type="button" class="arrow" data-dir="1" aria-label="Вперёд">›</button></div></div><div class="carousel"><div class="track">{custom category="1" template="carousel" from="0" limit="12" order="date" sort="desc" cache="no"}</div></div></section>
+	<section class="block" id="sale"><div class="block__head"><h2 class="section-title">Акции</h2><a class="block__all" href="/akcii/">Смотреть все</a><div class="arrows"><button type="button" class="arrow" data-dir="-1" aria-label="Назад">‹</button><button type="button" class="arrow" data-dir="1" aria-label="Вперёд">›</button></div></div><div class="carousel"><div class="track">{custom category="6" template="carousel" from="0" limit="12" order="date" sort="desc" cache="no"}</div></div></section>
 	<section class="block"><div class="block__head"><h2 class="section-title">Новинки</h2><a class="block__all" href="/novinki/">Смотреть все</a><div class="arrows"><button type="button" class="arrow" data-dir="-1" aria-label="Назад">‹</button><button type="button" class="arrow" data-dir="1" aria-label="Вперёд">›</button></div></div><div class="carousel"><div class="track">{custom template="carousel" from="0" limit="12" order="date" sort="desc" cache="no"}</div></div></section>
 	<section class="block"><div class="block__head"><h2 class="section-title">Популярные товары</h2><a class="block__all" href="/popular/">Смотреть все</a><div class="arrows"><button type="button" class="arrow" data-dir="-1" aria-label="Назад">‹</button><button type="button" class="arrow" data-dir="1" aria-label="Вперёд">›</button></div></div><div class="carousel"><div class="track">{custom template="carousel" from="0" limit="12" order="news_read" sort="desc" cache="no"}</div></div></section>
 	<section class="care"><div class="care__text"><h2 class="section-title">Бережная доставка</h2><p>Инструмент приезжает в целости: перед отправкой проверяем комплектность, надёжно упаковываем и страхуем груз.</p></div><ul class="care__list"><li data-i="📦"><b>Усиленная упаковка</b><span>Плотный картон и защитные прокладки внутри коробки</span></li><li data-i="🛡"><b>Страховка груза</b><span>Каждая посылка застрахована на полную стоимость</span></li><li data-i="✅"><b>Проверка перед отправкой</b><span>Комплектность и состояние проверяем на складе</span></li><li data-i="📍"><b>Отслеживание заказа</b><span>Номер отправления и статусы доставки по SMS</span></li></ul></section>
@@ -83,8 +91,10 @@
 		<div class="cart__total">Итого: <b id="cartTotal">0</b> ₽</div>
 		<button type="button" class="btn" id="cartOrder">Оформить заказ</button>
 		<form class="order" id="orderForm" hidden>
-			<input name="name" placeholder="Ваше имя" required>
-			<input name="phone" type="tel" placeholder="Телефон" required>
+			<input name="name" placeholder="Ваше имя" autocomplete="name" required>
+			<input name="phone" type="tel" placeholder="Телефон" autocomplete="tel" required>
+			<input name="comment" placeholder="Комментарий или адрес доставки">
+			<input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 			<button class="btn" type="submit">Отправить заказ</button>
 		</form>
 		<div class="order__ok" id="orderOk" hidden></div>
@@ -93,8 +103,10 @@
 </aside>
 <div class="overlay" id="overlay"></div>
 
+<script>window.UNIPRO_ORDER_URL='/unipro-order.php';</script>
 <script src="{THEME}/js/shop.js"></script>
 <script src="{THEME}/js/carousel.js"></script>
 <script src="{THEME}/js/badges.js"></script>
+<script src="{THEME}/js/menu.js"></script>
 </body>
 </html>

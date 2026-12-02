@@ -50,24 +50,36 @@
 	render();
 })();
 
-/* Оформление заказа. ORDER_EMAIL: куда придёт заказ (открывается почтовая программа покупателя). */
+/* Оформление заказа: отправка на сервер (order.php), адрес задаётся в main.tpl: window.UNIPRO_ORDER_URL */
 (function(){
-	var KEY='unipro_cart',ORDER_EMAIL='info@example.com',
+	var KEY='unipro_cart',URL=window.UNIPRO_ORDER_URL||'',
 		btn=document.getElementById('cartOrder'),form=document.getElementById('orderForm'),ok=document.getElementById('orderOk');
 	function cart(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+	function msg(t,good){ok.hidden=false;ok.className='order__ok'+(good?'':' order__ok--err');ok.textContent=t}
 	btn.onclick=function(e){
 		e.preventDefault();
-		if(!cart().length){ok.hidden=false;ok.textContent='Корзина пуста';return}
+		if(!cart().length){msg('Корзина пуста',false);return}
 		ok.hidden=true;form.hidden=false;form.elements['name'].focus();
 	};
 	form.onsubmit=function(e){
 		e.preventDefault();
-		var c=cart(),sum=0,n=form.elements['name'].value,p=form.elements['phone'].value;
-		var lines=c.map(function(i){sum+=i.price*i.qty;return i.title+' x'+i.qty+' = '+(i.price*i.qty)+' руб.'}).join('\n');
-		var text='Имя: '+n+'\nТелефон: '+p+'\n\nЗаказ:\n'+lines+'\nИтого: '+sum+' руб.';
-		document.getElementById('cartClear').click();form.reset();form.hidden=true;
-		ok.hidden=false;ok.textContent='Спасибо, '+n+'! Заказ оформлен, мы перезвоним по номеру '+p+'.';
-		location.href='mailto:'+ORDER_EMAIL+'?subject='+encodeURIComponent('Заказ с сайта')+'&body='+encodeURIComponent(text);
+		if(!URL){msg('Приём заказов не настроен',false);return}
+		var c=cart();if(!c.length){msg('Корзина пуста',false);return}
+		var f=form.elements,sb=form.querySelector('[type=submit]'),old=sb.textContent;
+		var payload={name:f['name'].value,phone:f['phone'].value,comment:f['comment']?f['comment'].value:'',
+			website:f['website']?f['website'].value:'',
+			items:c.map(function(i){return{id:i.id,title:i.title,price:i.price,qty:i.qty}})};
+		sb.disabled=true;sb.textContent='Отправляем…';
+		fetch(URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+			.then(function(r){return r.json().catch(function(){return{ok:false}})})
+			.then(function(d){
+				if(d&&d.ok){
+					document.getElementById('cartClear').click();form.reset();form.hidden=true;
+					msg('Спасибо! Заказ №'+d.id+' принят, мы свяжемся с вами по телефону.',true);
+				}else{msg((d&&d.error)||'Не удалось отправить заказ. Позвоните нам.',false)}
+			})
+			.catch(function(){msg('Нет связи с сервером. Попробуйте ещё раз или позвоните нам.',false)})
+			.then(function(){sb.disabled=false;sb.textContent=old});
 	};
 	document.addEventListener('click',function(e){if(e.target.closest('.add-to-cart')){ok.hidden=true;form.hidden=true}});
 })();
