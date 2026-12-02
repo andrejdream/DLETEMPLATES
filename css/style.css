@@ -115,6 +115,7 @@ a:hover{color:var(--accent)}
 .ship{position:absolute;bottom:10px;left:10px;background:rgba(26,160,90,.92);color:#fff;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:6px}
 
 /* ---------- Сетка товаров (список {content}) ---------- */
+.main{padding-top:8px;padding-bottom:20px}
 .news-cat,.staticpage{max-width:none}
 .shortstory,.cat_block,.dle-content>article.card{margin-bottom:0}
 .dle-content{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
