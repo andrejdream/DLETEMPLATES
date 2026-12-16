@@ -105,7 +105,7 @@ cp -R templates/unipro/. /path/to/dle/templates/unipro/
 2. Создайте дополнительные поля новостей из таблицы выше.
 3. Очистите кеш шаблона.
 
-Подробная инструкция по шаблону, карусели, бейджам и цветам — в [templates/unipro/README.txt](templates/unipro/README.txt).
+Подробная инструкция по шаблону, карусели, бейджам и цветам — в [templates/unipro/README.md](templates/unipro/README.md).
 
 ### 3. Проверка
 
