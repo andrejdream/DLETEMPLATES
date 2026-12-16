@@ -93,7 +93,8 @@
 		<form class="order" id="orderForm" hidden>
 			<input name="name" placeholder="Ваше имя" autocomplete="name" required>
 			<input name="phone" type="tel" placeholder="Телефон" autocomplete="tel" required>
-			<input name="comment" placeholder="Комментарий или адрес доставки">
+			<input name="address" placeholder="Адрес доставки" autocomplete="street-address" minlength="5" required>
+			<input name="comment" placeholder="Комментарий к заказу (необязательно)">
 			<input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 			<button class="btn" type="submit">Отправить заказ</button>
 		</form>
@@ -103,7 +104,7 @@
 </aside>
 <div class="overlay" id="overlay"></div>
 
-<script>window.UNIPRO_ORDER_URL='/unipro-order.php';</script>
+<script>window.UNIPRO_CART_URL='/unipro-cart.php';</script>
 <script src="{THEME}/js/shop.js"></script>
 <script src="{THEME}/js/carousel.js"></script>
 <script src="{THEME}/js/badges.js"></script>

@@ -178,6 +178,8 @@ a:hover{color:var(--accent)}
 .ci__q button:hover{border-color:var(--accent);color:var(--accent)}
 .ci__x{border:0;color:var(--red);font-size:14px;width:auto;height:auto;background:none}
 .ci b{white-space:nowrap}
+.ci--off{opacity:.6}
+.ci__note{color:var(--red);font-size:12px;margin-bottom:6px}
 .cart__empty{color:var(--muted);text-align:center;padding:40px 0}
 .cart__foot{padding:16px 20px;border-top:1px solid var(--line)}
 .cart__total{font-size:18px;margin-bottom:12px}

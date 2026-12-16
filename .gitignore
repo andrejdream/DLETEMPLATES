@@ -1,1 +1,5 @@
 dist/
+unipro-order.config.php
+unipro-orders/
+unipro-cart.config.php
+node_modules/

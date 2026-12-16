@@ -24,8 +24,7 @@
 			[xfgiven_old_price]<s>[xfvalue_old_price] ₽</s>[/xfgiven_old_price]
 		</div>
 		<button type="button" class="btn add-to-cart"
-			data-id="{news-id}" data-title="{title}" data-price="[xfvalue_price]"
-			data-img="[xfgiven_image][xfvalue_image][/xfgiven_image]" data-url="{full-link}">Добавить в корзину</button>
+			data-id="{news-id}" data-url="{full-link}">Добавить в корзину</button>
 		[/xfgiven_price]
 		[xfnotgiven_price]<a class="btn" href="/index.php?do=feedback">Узнать цену</a>[/xfnotgiven_price]
 		[xfgiven_availability]<p class="product__stock">Наличие: <span class="stock" data-stock="[xfvalue_availability]">[xfvalue_availability]</span></p>[/xfgiven_availability]

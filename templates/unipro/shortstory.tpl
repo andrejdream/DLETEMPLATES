@@ -25,8 +25,7 @@
 		[xfnotgiven_availability]<div class="stock stock--none">&nbsp;</div>[/xfnotgiven_availability]
 		[xfgiven_price]
 		<button type="button" class="btn btn--small add-to-cart"
-			data-id="{news-id}" data-title="{title}" data-price="[xfvalue_price]"
-			data-img="[xfgiven_image][xfvalue_image][/xfgiven_image]" data-url="{full-link}">В корзину</button>
+			data-id="{news-id}" data-url="{full-link}">В корзину</button>
 		[/xfgiven_price]
 		[xfgiven_price][/xfgiven_price]
 		[xfnotgiven_price]<a class="btn btn--small btn--ghost" href="{full-link}">Подробнее</a>[/xfnotgiven_price]
